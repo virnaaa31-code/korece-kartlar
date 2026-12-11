@@ -1,0 +1,2 @@
+# korece-kartlar
+irmak
