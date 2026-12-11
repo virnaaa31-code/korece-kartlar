@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korece kartlar</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Korece">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#141821,#eef0f5);--mut:light-dark(#5b6270,#9aa1ae);--card:light-dark(#f0f2f6,#1b1f29);--line:light-dark(#d9dee6,#2b313d);--acc:#ff5a36;--ok:#2e7d32;--no:#c0263a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2{margin:0;line-height:1.1;font-weight:800}
+.wrap{max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(104px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 14px}
+.logo{width:48px;height:48px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 26px "Noto Sans KR";flex:none}
+header h1{font-size:24px}header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tl{position:relative;overflow:hidden;aspect-ratio:1/.95;border-radius:26px;padding:18px;background:var(--c);color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:20px;font-weight:800;line-height:1.15;transition:transform .15s}
+.tl::before{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#fff;opacity:.09}
+.tl::after{content:"";position:absolute;left:-30px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:#fff;opacity:.06}
+.tl:active{transform:scale(.97)}
+.tl svg{width:52px;height:52px;stroke-width:1.8;position:relative}
+.tl span{position:relative}
+.opts-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+select,input[type=search],input[type=text],#wi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;min-height:48px}
+.seg{display:inline-flex;background:var(--card);border-radius:14px;padding:4px;border:2px solid var(--line)}
+.seg button{padding:8px 12px;border-radius:10px;min-height:40px;font-size:15px}
+.seg .on{background:var(--acc);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:5}
+nav button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:18px;color:var(--mut);font-size:12px}
+nav button.on{background:var(--acc);color:#fff}
+nav svg{width:26px;height:26px}
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 10px}.bar h2{font-size:20px;flex:1}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center}
+.ct{color:var(--mut);font-size:14px}
+.prog{height:6px;background:var(--card);border-radius:6px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.flip{width:100%;min-height:280px;border-radius:26px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.flip .f{font-size:40px;font-weight:800;font-family:"Noto Sans KR",Nunito,sans-serif;line-height:1.2}
+.flip .f.long,.qbox.long{font-size:24px}
+.flip .bk{display:none;font-size:22px;color:var(--acc);font-weight:800}
+.flip.on .bk{display:block}.flip small{color:var(--mut);font-size:13px}
+.hint{color:var(--mut);text-align:center;font-size:14px;margin:10px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.row2 button{min-height:56px;border-radius:16px;color:#fff;font-weight:800;font-size:17px}
+.no{background:var(--no)}.yes{background:var(--ok)}
+.qbox{background:var(--card);border-radius:24px;padding:30px 18px;text-align:center;font:700 34px/1.25 "Noto Sans KR",Nunito,sans-serif;margin-bottom:16px}
+.qbox small{display:block;font:600 14px Nunito;color:var(--mut);margin-top:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:56px;font-size:17px}
+.good{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.bad{background:var(--no)!important;color:#fff!important;border-color:var(--no)!important}
+p.good,p.bad{padding:12px 16px;border-radius:14px}
+#wf{display:flex;gap:10px}#wi{flex:1;font-size:18px}#wf button{background:var(--acc);color:#fff;border-radius:14px;padding:0 18px;font-weight:800}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.match>div{display:grid;gap:10px;align-content:start}
+.m{min-height:60px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px;font-size:16px;transition:opacity .3s}
+.m.k{font:700 20px "Noto Sans KR"}
+.m.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.m.gone{opacity:0;pointer-events:none}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:66px;padding:8px;border-radius:18px}
+.ans{border:2px dashed var(--line);margin-bottom:14px}
+.tile{width:50px;height:54px;border-radius:14px;background:var(--card);border:2px solid var(--line);font:700 24px "Noto Sans KR"}
+.ans .tile{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tools2{display:flex;gap:10px;margin-top:14px}.tools2 button{flex:1;min-height:52px;border-radius:14px;background:var(--card);font-weight:800}.tools2 .go{background:var(--acc);color:#fff}
+.timer{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.timer b{font-size:44px;color:var(--acc)}
+.pair{font:700 22px "Noto Sans KR",Nunito;color:var(--acc);display:block;margin-top:10px}
+.done{text-align:center;padding:30px 0}.done .big{font-size:72px;font-weight:800;color:var(--acc);line-height:1;margin:18px 0 8px}.done .big small{font-size:28px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-size:15px;cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+#sr{width:100%;margin-top:10px}
+.wl{list-style:none;padding:0;margin:8px 0 0}
+.wl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wl li>div{flex:1}.wl b{display:block;font:700 19px "Noto Sans KR"}.wl span{color:var(--mut);font-size:15px}
+.spk{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.dots{display:flex;gap:3px;flex:none}.dots em{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots em.f{background:var(--acc)}
+.note{background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.kpis div{background:var(--card);border-radius:18px;padding:14px}.kpis b{display:block;font-size:30px;line-height:1.1}.kpis span{color:var(--mut);font-size:13px}
+h3{font-size:17px;margin:22px 0 10px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.br .t{height:14px;background:var(--card);border-radius:7px;overflow:hidden}.br .t i{display:block;height:100%;background:var(--acc);border-radius:7px}
+.br em{font-style:normal;text-align:right;color:var(--mut)}
+.set{display:grid;gap:18px}.set label{display:block;font-weight:800;margin-bottom:6px}
+.tg{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:12px 14px;min-height:56px;width:100%}
+.tg i{width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:.2s}.tg i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on i{background:var(--acc)}.tg.on i::after{left:23px}
+.danger{color:var(--no);border-color:var(--no)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">한</div><div><h1>Korece kartlar</h1><p id="cnt"></p></div></header>
+<main id="app"></main>
+</div>
+<nav>
+<button data-a="nav" data-v="words"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Kelimeler</button>
+<button data-a="nav" data-v="study" class="on"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>Çalış</button>
+<button data-a="nav" data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>İstatistik</button>
+<button data-a="nav" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Ayarlar</button>
+</nav>
+<script>
+{
+const GR=[
+["직종",[["사무직","büro işi, masa başı iş"],["생산직","üretim işi (fabrika)"],["기술직","teknik iş"],["영업직","satış işi"],["전문직","uzmanlık gerektiren meslek"],["서비스직","hizmet sektörü işi"],["교직","öğretmenlik"],["연구직","araştırmacılık"],["성직","din adamlığı"]]],
+["새 어휘 1",[["종사자","(bir alanda) çalışan"],["유망하다","gelecek vaat etmek"],["재생 에너지","yenilenebilir enerji"],["생명 공학","biyoteknoloji"],["변리사","patent vekili"],["떠오르다","doğmak (güneş); akla gelmek"],["참고하다","başvurmak, yararlanmak"]]],
+["임금",[["보수","ücret, karşılık"],["급여","maaş"],["임금","ücret"],["월급","aylık maaş"],["수당","ek ödeme, ödenek"],["상여금","ikramiye, prim"],["퇴직금","kıdem tazminatı"],["연금","emekli maaşı"]]],
+["새 어휘 2",[["취재","haber toplama, muhabirlik"],["응하다","kabul etmek, katılmak (teklif, anket)"],["유심히","dikkatle"],["부쩍","birden, gözle görülür şekilde"],["연봉","yıllık maaş"],["권위적","otoriter"],["보수적","muhafazakâr, tutucu"]]],
+["취업",[["구직하다","iş aramak"],["지원하다","başvurmak"],["면접하다","mülakat yapmak"],["취업하다","işe girmek"],["근무하다","çalışmak, görev yapmak"],["이직하다","iş değiştirmek"],["실직하다","işsiz kalmak"],["퇴직하다","işten ayrılmak, emekli olmak"]]],
+["새 어휘 3",[["채용","işe alım"],["모집","eleman/öğrenci alımı"],["인재상","aranan çalışan profili"],["철학","felsefe"],["바탕","temel, dayanak"],["창의성","yaratıcılık"],["학벌","mezun olunan okulun prestiji"],["중요시하다","önemsemek"]]],
+["일에 대한 가치관",[["명예","onur, şeref"],["권력","güç, iktidar"],["부","zenginlik"],["소속감","aidiyet duygusu"],["보람","manevi doyum"],["긍지","gurur, iftihar"],["생계를 잇다","geçimini sağlamak"],["자아를 실현하다","kendini gerçekleştirmek"],["능력을 발휘하다","yeteneğini ortaya koymak"],["가치를 추구하다","bir değerin peşinden gitmek"]]],
+["새 어휘 4",[["증명사진","vesikalık fotoğraf"],["만만하다","kolay lokma olmak, hafife alınmak"],["조급하다","aceleci, sabırsız"],["타협하다","uzlaşmak"],["단지","sadece, yalnızca"],["돈벌이","para kazanma, ekmek parası"],["결코","asla, kesinlikle (olumsuz)"]]],
+["생태 및 지형",[["사막","çöl"],["해안","kıyı, sahil"],["계곡","vadi"],["반도","yarımada"],["대륙","kıta"],["서식하다","(bir yerde) yaşamak (canlılar)"],["진화하다","evrimleşmek"],["적응하다","uyum sağlamak"],["멸종하다","nesli tükenmek"]]],
+["새 어휘 5",[["공존","bir arada yaşama"],["습지","sulak alan"],["생태계","ekosistem"],["도심","şehir merkezi"],["정화하다","arındırmak, temizlemek"],["식히다","soğutmak"],["게을리하다","ihmal etmek"]]],
+["환경 오염 및 자연재해",[["오존층 파괴","ozon tabakasının delinmesi"],["온실 효과","sera etkisi"],["이상 기후","anormal iklim olayları"],["미세 먼지","ince toz (partikül madde)"],["산성비","asit yağmuru"],["지진이 나다","deprem olmak"],["홍수가 나다","sel olmak"],["가뭄이 들다","kuraklık olmak"],["해일이 일어나다","tsunami olmak"],["화산이 폭발하다","yanardağ patlamak"]]],
+["새 어휘 6",[["우려하다","endişe etmek"],["접하다","sınır komşusu olmak; (haber) almak"],["면적","yüzölçümü, alan"],["급격하다","ani, hızlı"],["해수면","deniz seviyesi"],["잠기다","su altında kalmak; (düşünceye) dalmak"],["가정하다","varsaymak"],["닥치다","kapıya dayanmak, başa gelmek"],["재앙","felaket"]]],
+["환경 파괴와 쓰레기",[["폐수","atık su"],["폐기물","atık"],["수질 오염","su kirliliği"],["대기 오염","hava kirliliği"],["토양 오염","toprak kirliliği"],["분리하다","ayırmak"],["배출하다","salmak, atmak"],["수거하다","toplamak (çöp vb.)"],["재활용하다","geri dönüştürmek"]]],
+["새 어휘 7",[["창의적","yaratıcı"],["기발하다","orijinal, zekice"],["방수포","branda, su geçirmez örtü"],["폐지","atık kâğıt"],["생소하다","yabancı gelmek, aşina olmamak"],["용어","terim"],["차원","boyut, düzey"],["친환경적","çevre dostu"]]],
+["속담 / 사자성어",[["시작이 반","Başlamak, bitirmenin yarısıdır"],["시간이 약","Zaman her şeyin ilacıdır"],["작심삼일","Üç günlük heves"],["대기만성","Büyük insanlar geç olgunlaşır"],["배보다 배꼽이 크다","Ek masraf asıl şeyden büyük olmak"],["세 살 적 버릇 여든까지 간다","Can çıkar, huy çıkmaz"]]],
+["공정 여행",[["개발하다","geliştirmek, kalkındırmak"],["파괴하다","yok etmek, tahrip etmek"],["훼손하다","zarar vermek"],["보호하다","korumak"],["보존하다","muhafaza etmek"],["규제하다","düzenlemek, sınırlamak"],["환경친화","çevre dostu"],["자연친화","doğa dostu"]]],
+["새 어휘 8",[["공정","adil, hakkaniyetli"],["현지인","yerli halk"],["일회용품","tek kullanımlık ürün"],["최대한","olabildiğince"],["심다","(bitki) dikmek"],["보탬","katkı, destek"],["뿌듯하다","gurur ve iç doyumu duymak"],["한마디","tek bir söz"]]]
+];
+const BASE=GR.flatMap(([b,a])=>a.map(([k,t])=>({b,k,t})));
+const IC={
+cards:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+mc:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l1.5 1.5L12 7M8 13l1.5 1.5L12 12M8 18l1.5 1.5L12 17M14 8.5h2M14 13.5h2M14 18.5h2"/>',
+write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+match:'<rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h3a2 2 0 0 1 2 2V13"/>',
+mix:'<path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c1.6 0 2.9-1 4-2.6M14 9.6C15 8 16.3 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+fast:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+back:'<path d="M15 5l-7 7 7 7"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nz=s=>String(s).toLocaleLowerCase('tr').replace(/\([^)]*\)/g,'').replace(/[.!?;:'"’]/g,' ').replace(/\s+/g,' ').trim();
+
+let S={words:null,prog:{},set:{dir:'kt',topic:'*',tts:true},stats:{days:{},modes:{},best:0}};
+try{const t=JSON.parse(localStorage.getItem('kk_v1')||'null');if(t){S={...S,...t,set:{...S.set,...t.set},stats:{...S.stats,...t.stats}}}}catch(e){}
+const save=()=>{try{localStorage.setItem('kk_v1',JSON.stringify(S))}catch(e){}};
+const W=()=>S.words||BASE;
+const topics=()=>[...new Set(W().map(w=>w.b))];
+const pool=()=>{const P=W();if(S.set.topic=='*')return P;const f=P.filter(w=>w.b==S.set.topic);return f.length?f:P};
+const prog=w=>S.prog[w.k]||{b:0,r:0,w:0};
+const q=w=>S.set.dir=='kt'?w.k:w.t, a=w=>S.set.dir=='kt'?w.t:w.k;
+const MN={kart:'Kelime kartları',coktan:'Çoktan seçmeli',yazma:'Yazma',eslestirme:'Eşleştirme',karisik:'Karışık kelimeler',hizli:'Hızlı kartlar'};
+function mark(w,ok,mode){const p=S.prog[w.k]={b:0,r:0,w:0,...S.prog[w.k]};if(ok){p.r++;p.b=Math.min(5,p.b+1)}else{p.w++;p.b=Math.max(0,p.b-2)}p.t=Date.now();const d=dayKey(new Date());S.stats.days[d]=(S.stats.days[d]||0)+1;const m=S.stats.modes[mode]=S.stats.modes[mode]||{r:0,w:0};ok?m.r++:m.w++;save()}
+function pick(n,P=pool()){return P.map(w=>({w,r:Math.random()**(1/((6-prog(w).b)**2))})).sort((x,y)=>y.r-x.r).slice(0,n).map(x=>x.w)}
+function distract(w,n){const all=W(),src=pool().length>n+3?pool():all,seen=new Set([a(w)]),out=[];for(const x of shuffle([...src])){const v=a(x);if(!seen.has(v)){seen.add(v);out.push(v)}if(out.length>=n)break}return out}
+function say(k){if(!S.set.tts)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+const app=document.getElementById('app'),cnt=document.getElementById('cnt');
+let view='study',timer=null,H={};
+const hdr=()=>{cnt.textContent=`${pool().length} kelime · ${S.set.topic=='*'?'Tüm konular':S.set.topic}`};
+function go(v){clearInterval(timer);H={};view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));({words:vWords,study:vStudy,stats:vStats,set:vSet})[v]();hdr();scrollTo(0,0)}
+const G0={home:()=>go('study'),nav:t=>go(t.dataset.v),sp:t=>say(t.dataset.k)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const f=H[t.dataset.a]||G0[t.dataset.a];if(f)f(t,e)});
+document.addEventListener('change',e=>{if(e.target.id=='tp'){S.set.topic=e.target.value;save();go(view)}});
+
+const topicSel=()=>`<select id="tp" aria-label="Konu"><option value="*">Tüm konular</option>${topics().map(t=>`<option ${t==S.set.topic?'selected':''} value="${esc(t)}">${esc(t)}</option>`).join('')}</select>`;
+const dirSeg=()=>`<div class="seg" role="group" aria-label="Yön"><button data-a="dir" data-v="kt" class="${S.set.dir=='kt'?'on':''}">한 → TR</button><button data-a="dir" data-v="tk" class="${S.set.dir=='tk'?'on':''}">TR → 한</button></div>`;
+const setDir=t=>{S.set.dir=t.dataset.v;save();go(view)};
+const top=(title,i,n,noSay)=>{clearInterval(timer);return `<div class="bar"><button class="ib" data-a="home" aria-label="Geri">${ic('back')}</button><h2>${title}</h2>${n?`<span class="ct">${Math.min(i+1,n)}/${n}</span>`:''}${noSay?'':`<button class="ib" data-a="say" aria-label="Korece dinle">${ic('spk')}</button>`}</div>${n?`<div class="prog"><i style="width:${i/n*100}%"></i></div>`:''}`};
+const lc=s=>s.length>14?' long':'';
+function empty(title,min){H={};app.innerHTML=top(title,0,0,1)+`<p class="note">Bu mod için seçili konuda en az ${min} kelime gerekiyor. Konuyu "Tüm konular" yapabilirsin.</p>`}
+function done(title,ok,n,again,note){H={again};app.innerHTML=`<section class="done"><h2>${title} bitti</h2><div class="big">${ok}<small>/${n}</small></div><p>${note||(ok==n?'Hepsi doğru, harika!':ok>=n*.7?'Gayet iyi gidiyor.':'Yanlış yaptıkların sonraki turlarda daha sık gelecek.')}</p><div class="row2"><button class="no" data-a="home">Menüye dön</button><button class="yes" data-a="again">Yeni tur</button></div></section>`}
+
+function vStudy(){
+const T=[['cards','Kelime<br>kartları','#1f5a8f',mCards],['mc','Çoktan<br>seçmeli','#a3203a',mMC],['write','Yazma<br>çalışması','#336b1f',mWrite],['match','Kelime<br>eşleştirme','#8a6a10',mMatch],['mix','Karışık<br>kelimeler','#7a2f52',mMix],['fast','Hızlı<br>kartlar','#5a33b0',mFast]];
+H={mode:t=>T.find(x=>x[0]==t.dataset.m)[3](),dir:setDir};
+app.innerHTML=`<div class="opts-row">${topicSel()}${dirSeg()}</div><div class="grid">${T.map(([id,n,c])=>`<button class="tl" style="--c:${c}" data-a="mode" data-m="${id}"><span>${n}</span>${ic(id)}</button>`).join('')}</div>`}
+
+function mCards(){const L=pick(20);if(!L.length)return empty('Kelime kartları',1);let i=0,ok=0;
+const draw=()=>{if(i>=L.length)return done('Kelime kartları',ok,L.length,mCards);const w=L[i];
+app.innerHTML=top('Kelime kartları',i,L.length)+`<button class="flip" data-a="flip"><span class="f${lc(q(w))}">${esc(q(w))}</span><span class="bk">${esc(a(w))}</span><small>${esc(w.b)}</small></button><p class="hint">Cevabı görmek için karta dokun</p><div class="row2"><button class="no" data-a="no">Bilmiyorum</button><button class="yes" data-a="yes">Biliyorum</button></div>`;
+H={flip:t=>t.classList.toggle('on'),say:()=>say(w.k),no:()=>{mark(w,0,'kart');i++;draw()},yes:()=>{mark(w,1,'kart');ok++;i++;draw()}}};draw()}
+
+function mMC(){const L=pick(10);if(pool().length<2||W().length<4)return empty('Çoktan seçmeli',4);let i=0,ok=0;
+const draw=()=>{if(i>=L.length)return done('Çoktan seçmeli',ok,L.length,mMC);const w=L[i],opts=shuffle([a(w),...distract(w,3)]);let lock=0;
+app.innerHTML=top('Çoktan seçmeli',i,L.length)+`<div class="qbox${lc(q(w))}">${esc(q(w))}</div>${opts.map(o=>`<button class="opt" data-a="pick">${esc(o)}</button>`).join('')}`;
+H={say:()=>say(w.k),pick:t=>{if(lock)return;lock=1;const r=t.textContent==a(w);t.classList.add(r?'good':'bad');if(!r)app.querySelectorAll('.opt').forEach(b=>{if(b.textContent==a(w))b.classList.add('good')});mark(w,r,'coktan');if(r)ok++;setTimeout(()=>{i++;draw()},r?700:1500)}}};draw()}
+
+function check(v,w){v=nz(v);if(!v)return false;if(S.set.dir=='tk')return v.replace(/ /g,'')==nz(w.k).replace(/ /g,'');const parts=w.t.replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(nz).filter(Boolean);return parts.includes(v)||nz(w.t)==v}
+function mWrite(){const L=pick(10);if(!L.length)return empty('Yazma çalışması',1);let i=0,ok=0;
+const draw=()=>{if(i>=L.length)return done('Yazma çalışması',ok,L.length,mWrite);const w=L[i];let st=0;
+app.innerHTML=top('Yazma çalışması',i,L.length)+`<div class="qbox${lc(q(w))}">${esc(q(w))}</div><form id="wf"><input id="wi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${S.set.dir=='kt'?'Türkçe karşılığını yaz':'Korecesini yaz'}"><button>Kontrol</button></form><div id="fb"></div>`;
+H={say:()=>say(w.k)};const f=app.querySelector('#wf'),inp=f.querySelector('input'),fb=app.querySelector('#fb');
+f.onsubmit=e=>{e.preventDefault();if(st){i++;draw();return}if(!inp.value.trim())return;const r=check(inp.value,w);st=1;mark(w,r,'yazma');if(r)ok++;fb.innerHTML=r?`<p class="good">Doğru! ${S.set.dir=='kt'?'Tam karşılığı: '+esc(w.t):''}</p>`:`<p class="bad">Doğrusu: <b>${esc(a(w))}</b></p>`;f.querySelector('button').textContent='Devam';inp.readOnly=true}};draw()}
+
+function mMatch(){const L=pick(5);if(L.length<3)return empty('Kelime eşleştirme',3);const miss=new Set();let sel=null,left=L.length;
+const col=(arr,side)=>arr.map(w=>`<button class="m${side=='L'?' k':''}" data-a="m" data-s="${side}" data-i="${L.indexOf(w)}">${esc(side=='L'?w.k:w.t)}</button>`).join('');
+app.innerHTML=top('Kelime eşleştirme',0,0,1)+`<div class="match"><div>${col(shuffle([...L]),'L')}</div><div>${col(shuffle([...L]),'R')}</div></div><p class="hint">Bir kelimeye, sonra karşılığına dokun</p>`;
+H={m:t=>{if(!sel||sel.dataset.s==t.dataset.s){if(sel)sel.classList.remove('sel');sel=t;t.classList.add('sel');if(t.dataset.s=='L')say(L[t.dataset.i].k);return}
+const ix=+t.dataset.i,sx=+sel.dataset.i;if(ix==sx){[t,sel].forEach(b=>{b.classList.remove('sel');b.classList.add('gone')});mark(L[ix],!miss.has(ix),'eslestirme');sel=null;if(--left==0)setTimeout(()=>done('Kelime eşleştirme',L.length-miss.size,L.length,mMatch,miss.size?'Hatalı eşleştirdiklerin sonraki turlarda daha sık gelecek.':'Hepsini ilk denemede eşleştirdin!'),450)}
+else{const lk=sel.dataset.s=='L'?sx:ix;miss.add(lk);t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');sel.classList.remove('sel');sel=null}}}}
+
+function mMix(){const L=pick(10);if(!L.length)return empty('Karışık kelimeler',1);let i=0,ok=0;
+const syl=W().flatMap(w=>[...w.k]).filter(c=>/[가-힣]/.test(c));
+const draw=()=>{if(i>=L.length)return done('Karışık kelimeler',ok,L.length,mMix);const w=L[i],tg=[...w.k.replace(/\s/g,'')],ex=[];
+if(tg.length<4)for(const c of shuffle([...syl])){if(!tg.includes(c)&&!ex.includes(c))ex.push(c);if(ex.length>=2)break}
+const tiles=shuffle([...tg,...ex].map((c,j)=>({c,j})));let ans=[],st=0;
+const paint=()=>{app.innerHTML=top('Karışık kelimeler',i,L.length)+`<div class="qbox long">${esc(w.t)}<small>Korecesini hecelerden kur</small></div><div class="ans" aria-label="Cevabın">${ans.map(t=>`<button class="tile" data-a="un" data-j="${t.j}">${esc(t.c)}</button>`).join('')}</div><div class="pool">${tiles.filter(t=>!ans.includes(t)).map(t=>`<button class="tile" data-a="add" data-j="${t.j}">${esc(t.c)}</button>`).join('')}</div><div id="fb"></div><div class="tools2"><button data-a="clr">Temizle</button><button class="go" data-a="chk">${st?'Devam':'Kontrol'}</button></div>`};
+H={say:()=>say(w.k),add:t=>{if(st)return;ans.push(tiles.find(x=>x.j==t.dataset.j));paint()},un:t=>{if(st)return;ans=ans.filter(x=>x.j!=t.dataset.j);paint()},clr:()=>{if(st)return;ans=[];paint()},
+chk:()=>{if(st){i++;draw();return}if(!ans.length)return;const r=ans.map(x=>x.c).join('')==tg.join('');st=1;mark(w,r,'karisik');if(r)ok++;paint();app.querySelector('#fb').innerHTML=r?`<p class="good">Doğru! ${esc(w.k)}</p>`:`<p class="bad">Doğrusu: <b>${esc(w.k)}</b></p>`;say(w.k)}};paint()};draw()}
+
+function mFast(){if(W().length<4)return empty('Hızlı kartlar',4);let sc=0,wr=0,left=60,cur;
+const nextQ=()=>{const w=pick(1)[0],right=Math.random()<.5;cur={w,right,shown:right?a(w):distract(w,1)[0]};paint()};
+const paint=()=>{const w=cur.w;app.querySelector('#fq').innerHTML=`<div class="qbox${lc(q(w))}">${esc(q(w))}<span class="pair">= ${esc(cur.shown)} ?</span></div>`};
+const ans=v=>{const r=v==cur.right;r?sc++:wr++;mark(cur.w,r,'hizli');const s=app.querySelector('#sc');s.textContent=`${sc} doğru · ${wr} yanlış`;const b=app.querySelector('#fq .qbox');b.classList.add(r?'good':'bad');setTimeout(nextQ,r?220:600)};
+const end=()=>{clearInterval(timer);const nb=sc>(S.stats.best||0);if(nb){S.stats.best=sc;save()}done('Hızlı kartlar',sc,sc+wr,mFast,nb?`Yeni rekor: ${sc} doğru!`:`Rekorun: ${S.stats.best} doğru.`)};
+app.innerHTML=top('Hızlı kartlar',0,0)+`<div class="timer"><span id="sc">0 doğru · 0 yanlış</span><b id="tm">60</b></div><div id="fq"></div><p class="hint">Eşleşme doğru mu? 60 saniyen var.</p><div class="row2"><button class="no" data-a="f0">Yanlış</button><button class="yes" data-a="f1">Doğru</button></div>`;
+H={say:()=>say(cur.w.k),f0:()=>ans(false),f1:()=>ans(true)};nextQ();
+timer=setInterval(()=>{left--;const t=app.querySelector('#tm');if(t)t.textContent=left;if(left<=0)end()},1000)}
+
+function parseCSV(txt){txt=txt.replace(/^\uFEFF/,'');const first=txt.split(/\r?\n/)[0]||'';const d=['\t',';',','].sort((x,y)=>first.split(y).length-first.split(x).length)[0];
+const rows=[];let row=[],f='',qt=false;for(let i=0;i<txt.length;i++){const c=txt[i];if(qt){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++}else qt=false}else f+=c}else if(c=='"')qt=true;else if(c==d){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+if(f||row.length){row.push(f);rows.push(row)}
+return rows.map(r=>r.map(x=>x.trim())).filter(r=>r[0]&&r[1]&&!/^(ko|korean|korece|kelime|word|front|ön)$/i.test(r[0])).map(r=>({k:r[0],t:r[1],b:r[2]||'İçe aktarılan'}))}
+const toCSV=()=>W().map(w=>[w.k,w.t,w.b].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+
+function vWords(){const P=pool();
+app.innerHTML=`<div class="opts-row">${topicSel()}</div><input id="sr" type="search" placeholder="Ara (Korece ya da Türkçe)" aria-label="Ara"><div class="tools"><label class="btn p">CSV yükle<input type="file" id="csv" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></label><button class="btn" data-a="cp">CSV'yi kopyala</button>${S.words?'<button class="btn" data-a="def">Kitap listesine dön</button>':''}</div><div id="imp"></div><ul class="wl" id="wl"></ul>`;
+const sr=app.querySelector('#sr'),wl=app.querySelector('#wl'),imp=app.querySelector('#imp');
+const list=()=>{const s=nz(sr.value),R=P.filter(w=>!s||nz(w.k).includes(s)||nz(w.t).includes(s));wl.innerHTML=R.map(w=>{const b=prog(w).b;return `<li><button class="spk" data-a="sp" data-k="${esc(w.k)}" aria-label="Dinle">${ic('spk')}</button><div><b>${esc(w.k)}</b><span>${esc(w.t)}</span></div><i class="dots" title="Seviye ${b}/5">${[1,2,3,4,5].map(j=>`<em class="${j<=b?'f':''}"></em>`).join('')}</i></li>`}).join('')||'<li>Sonuç yok</li>'};
+sr.oninput=list;list();let rows=[];
+app.querySelector('#csv').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{rows=parseCSV(t);imp.innerHTML=rows.length?`<div class="note"><b>${rows.length} kelime bulundu.</b> İlk satır: ${esc(rows[0].k)} – ${esc(rows[0].t)}<div class="tools"><button class="btn p" data-a="ia">Listeye ekle</button><button class="btn" data-a="ir">Listeyi bununla değiştir</button></div></div>`:'<p class="note">Dosyada kelime bulunamadı. Her satır "Korece,Türkçe" şeklinde olmalı.</p>'}).catch(()=>{imp.innerHTML='<p class="note">Dosya okunamadı.</p>'})};
+const fin=n=>{if(!topics().includes(S.set.topic))S.set.topic='*';save();go('words');app.querySelector('#imp').innerHTML=`<p class="note">${n} kelime yüklendi.</p>`};
+H={ia:()=>{const m=new Map(W().map(w=>[w.k,w]));rows.forEach(r=>m.set(r.k,r));S.words=[...m.values()];fin(rows.length)},ir:()=>{S.words=rows;fin(rows.length)},def:()=>{S.words=null;fin(BASE.length)},
+cp:t=>{try{navigator.clipboard.writeText(toCSV()).then(()=>t.textContent='Kopyalandı',()=>t.textContent='Kopyalanamadı')}catch(e){t.textContent='Kopyalanamadı'}}}}
+
+function vStats(){const P=W(),pr=P.map(prog),learned=pr.filter(p=>p.b>=3).length,seen=pr.filter(p=>p.r+p.w>0).length,r=pr.reduce((s,p)=>s+p.r,0),w=pr.reduce((s,p)=>s+p.w,0),acc=r+w?Math.round(r/(r+w)*100):0;
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return [d.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric'}),S.stats.days[dayKey(d)]||0]}),dm=Math.max(1,...days.map(d=>d[1]));
+const bx=[0,1,2,3,4,5].map(b=>[b,pr.filter(p=>p.b==b).length]),bm=Math.max(1,...bx.map(x=>x[1]));
+const rowH=(l,v,m,e)=>`<div class="br"><span>${l}</span><div class="t"><i style="width:${v/m*100}%"></i></div><em>${e??v}</em></div>`;
+app.innerHTML=`<h2 style="font-size:28px">${learned} / ${P.length} kelime öğrenildi</h2><p style="color:var(--mut);margin:6px 0 0">Bir kelime 3 kez üst üste bilinince öğrenilmiş sayılıyor.</p>
+<div class="kpis"><div><b>${seen}</b><span>çalışılan kelime</span></div><div><b>%${acc}</b><span>doğruluk</span></div><div><b>${S.stats.best||0}</b><span>hızlı kart rekoru</span></div></div>
+<h3>Son 7 gün (cevap sayısı)</h3>${days.map(([l,v])=>rowH(l,v,dm)).join('')}
+<h3>Modlara göre doğruluk</h3>${Object.entries(MN).map(([k,n])=>{const m=S.stats.modes[k]||{r:0,w:0},t=m.r+m.w;return rowH(n,t?m.r/t*100:0,100,t?'%'+Math.round(m.r/t*100):'—')}).join('')}
+<h3>Seviyelere göre kelimeler</h3>${bx.map(([b,v])=>rowH(b?`Seviye ${b}`:'Yeni / zayıf',v,bm)).join('')}`}
+
+function vSet(){const on=S.set.tts;
+app.innerHTML=`<div class="set"><div><label>Çalışma yönü</label>${dirSeg()}</div><div><label>Konu</label>${topicSel()}</div>
+<button class="tg${on?' on':''}" data-a="tts" aria-pressed="${on}"><span>Korece sesli okuma</span><i></i></button>
+<div><label>İlerleme</label><button class="btn danger" data-a="rs">İlerlemeyi sıfırla</button><div id="rc"></div></div>
+<p style="color:var(--mut);font-size:14px">İlerlemen bu tarayıcıda saklanıyor; başka cihazda görünmez. Sesli okuma, cihazında Korece ses yüklüyse çalışır.</p></div>`;
+H={dir:setDir,tts:()=>{S.set.tts=!S.set.tts;save();go('set')},rs:()=>{app.querySelector('#rc').innerHTML='<div class="tools"><span>Tüm seviye ve istatistikler silinsin mi?</span><button class="btn danger" data-a="rs2">Evet, sıfırla</button></div>'},rs2:()=>{S.prog={};S.stats={days:{},modes:{},best:0};save();go('set')}}}
+
+go('study');
+}
+</script>
+</body>
+</html>
